@@ -2,6 +2,23 @@
 
 Proyecto web en **Rust** compilado a **WebAssembly (WASM)** con **Trunk**, configurado para desplegarse automáticamente en **GitHub Pages** desde **NMFT Studio**.
 
+Cómo funciona:
+
+Hifas: cada punta es un agente que huele rastros y nutrientes, y deja un rastro. Ramifica más cuando come, y muere por vejez o si se ahoga en una zona saturada. Así se arma una red que se expande y se autorregula.
+Mutación: cada agente lleva un genoma (ángulo y distancia de sensores, giro, velocidad, probabilidad de ramificar y tinte). Al ramificar, el hijo deriva apenas, y con un 2% de probabilidad sufre una mutación fuerte. Las cepas se distinguen por el tinte del micelio, que va de crema a verdoso, azulado o rosado.
+Fructificación: cada 20 a 35 segundos aparece un cuerpo fructífero en el punto más denso de la red. Crece (alfiler, tallo, sombrero dorado) y se va amoratando en azul donde se "lastima", como los cubensis. A los ~11 s libera esporas: cepas nuevas con mutación fuerte y salto de tinte. Al morir, devuelve nutrientes al suelo, y ahí rebrota.
+Interacción: click o arrastre siembra nutrientes.
+
+Por qué Rust tiene sentido acá: el loop de hifas llega a 150k agentes con dos pasos por frame, más la difusión de una grilla de 400k celdas. Es un bucle caliente sobre memoria contigua, justo lo que WASM hace bien y JS sufre. El RNG es un xorshift propio para no depender de crates.
+
+Parámetros para tocar en lib.rs:
+
+MAX_AGENTS, si tu celu se queda corto
+die_p y branch, para el equilibrio entre expansión y colapso
+0.965 en diffuse, que es cuánto dura el rastro
+el 0.02 de mutación fuerte
+el 20.0 + rng*15.0 del intervalo de fruto
+
 ## Enlaces
 
 - **Sitio en GitHub Pages:** [https://nmftstudio.github.io/miscelio/](https://nmftstudio.github.io/miscelio/)
